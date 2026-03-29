@@ -1,23 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import "./App.css";
+import WorkflowText from "./components/WorkflowText";
+import WorkflowImage from "./components/WorkflowImage";
 
 function App() {
+  const [tab, setTab] = useState("text");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="container">
+      <h1 className="title">Pear Media App</h1>
+
+      <div className="tabs">
+        <button
+          className={tab === "text" ? "active" : ""}
+          onClick={() => setTab("text")}
         >
-          Learn React
-        </a>
-      </header>
+          Text Workflow
+        </button>
+
+        <button
+          className={tab === "image" ? "active" : ""}
+          onClick={() => setTab("image")}
+        >
+          Image Workflow
+        </button>
+      </div>
+
+      {tab === "text" && <WorkflowText />}
+      {tab === "image" && <WorkflowImage />}
     </div>
   );
 }
